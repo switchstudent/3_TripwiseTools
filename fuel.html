@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Your place to get started with semantic web development"
+    />
+    <title>Fuel Cost Calculator</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><a href="index.html"> TripWise Tools</a></li>
+          <li><a href="avgspeed.html">Average Speed</a></li>
+          <li><a href="eta.html">ETA</a></li>
+          <li><a href="fuel.html">Fuel Cost</a></li>
+          <li><a href="itinerary.html">Itinerary Cost</a></li>
+        </ul>
+      </nav>
+      <hgroup>
+        <h1>Fuel Cost Calculator</h1>
+      </hgroup>
+    </header>
+    <main class="container">
+      <fieldset>
+        <div>
+          <label value="distance">Distance (Km) :</label>
+          <input type="name" id="distance" placeholder="" />
+          <label value="fuel efficiency">Fuel Efficiency(Km/l)</label>
+          <input type="number" id="efficiency" placeholder="" />
+          <label value="fuelprice">Fuel Price(per liter)</label>
+          <input type="number" id="price" placeholder=" " />
+
+          <button id="calculateBtn" type="button">Calculate Cost</button>
+        </div>
+        <section>
+          <p id="result"></p>
+        </section>
+      </fieldset>
+    </main>
+    <footer class="container neog-footer">
+      <small>
+        go from zero to hero at full stack development with
+        <a href="https://neog.camp">neog.camp</a>
+      </small>
+    </footer>
+    <script>
+      function calculatecost() {
+        const distanceElement = document.getElementById("distance");
+        const efficiencyElement = document.getElementById("efficiency");
+        const priceElement = document.getElementById("price");
+        const resultElement = document.getElementById("result");
+
+        const price = priceElement.value;
+        const distance = distanceElement.value;
+        const efficiency = efficiencyElement.value;
+
+        const Fuelneeded = distance / efficiency;
+        const totalcost = Fuelneeded * price;
+        const finalcost = totalcost.toFixed(2);
+
+        resultElement.innerText = "Total Fuel Cost:" + "₹" + finalcost;
+      }
+
+      const calculateBtnElement = document.getElementById("calculateBtn");
+      calculateBtnElement.addEventListener("click", calculatecost);
+    </script>
+  </body>
+</html>

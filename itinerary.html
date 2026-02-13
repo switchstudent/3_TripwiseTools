@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Your place to get started with semantic web development"
+    />
+    <title>Itinerary Cost Estimator</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><a href="index.html"> TripWise Tools</a></li>
+          <li><a href="avgspeed.html">Average Speed</a></li>
+          <li><a href="eta.html">ETA</a></li>
+          <li><a href="fuel.html">Fuel Cost</a></li>
+          <li><a href="itinerary.html">Itinerary Cost</a></li>
+        </ul>
+      </nav>
+      <hgroup>
+        <h1>Itinerary Cost Estimation</h1>
+      </hgroup>
+    </header>
+    <main class="container">
+      <fieldset>
+        <div>
+          <label value="Transport Cost">Transport Cost :</label>
+          <input type="name" id="transportcost" placeholder="" />
+          <label value="hotel type">Hotel:</label>
+          <select id="hotel">
+            <option value="Budget">Budget</option>
+            <option value="Standard">Standard</option>
+            <option value="Luxury">Luxury</option>
+          </select>
+          <label value="activity cost">Acticity Cost:</label>
+          <input type="number" id="activity" placeholder="" />
+          <label value="foodcost">Food Cost:</label>
+          <input type="number" id="food" placeholder=" " />
+
+          <button id="calculateBtn" type="button">Calculate Cost</button>
+        </div>
+        <section>
+          <p id="result"></p>
+        </section>
+      </fieldset>
+    </main>
+    <footer class="container neog-footer">
+      <small>
+        go from zero to hero at full stack development with
+        <a href="https://neog.camp">neog.camp</a>
+      </small>
+    </footer>
+    <script>
+      function calculateCost() {
+        const transportElement = document.getElementById("transportcost");
+        const hotelElement = document.getElementById("hotel");
+        const activityElement = document.getElementById("activity");
+        const foodElement = document.getElementById("food");
+        const resultElement = document.getElementById("result");
+
+        const transportcost = parseFloat(transportElement.value);
+        const hotel = hotelElement.value;
+        const activity = parseFloat(activityElement.value);
+        const foodcost = parseFloat(foodElement.value);
+        let hotelcost = 0;
+        if (hotel === "Budget") {
+          hotelcost = 1000;
+        } else if (hotel === "Standard") {
+          hotelcost = 2500;
+        } else {
+          hotelcost = 3000;
+        }
+        const final = transportcost + activity + foodcost + hotelcost;
+
+        resultElement.innerText =
+          "total trip cost:" + "₹" + final + "(Hotel cost):₹" + hotelcost;
+      }
+      const calculateBtnElement = document.getElementById("calculateBtn");
+      calculateBtnElement.addEventListener("click", calculateCost);
+    </script>
+  </body>
+</html>

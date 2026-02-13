@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Your place to get started with semantic web development"
+    />
+    <title>ETA Calculator</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="container">
+      <hgroup>
+        <nav>
+          <ul>
+            <li><a href="index.html"> TripWise Tools</a></li>
+            <li><a href="avgspeed.html">Average Speed</a></li>
+            <li><a href="eta.html">ETA</a></li>
+            <li><a href="fuel.html">Fuel Cost</a></li>
+            <li><a href="itinerary.html">Itineraray Cost</a></li>
+          </ul>
+        </nav>
+        <h2>ETA Calculator</h2>
+      </hgroup>
+    </header>
+    <main class="container">
+      <fieldset>
+        <div>
+          <label for="distance">Distance(km):</label>
+          <input type="number" id="distance" placeholder=" " />
+          <label value="speed">Speed(km/h):</label>
+          <input type="number" id="speed" placeholder=" " />
+          <button id="calculateBtn" type="button">Calculate ETA</button>
+          <section>
+            <p id="result"></p>
+          </section>
+        </div>
+      </fieldset>
+    </main>
+    <footer class="container neog-footer">
+      <small>
+        go from zero to hero at full stack development with
+        <a href="https://neog.camp">neog.camp</a>
+      </small>
+    </footer>
+    <script>
+      function calculateETA() {
+        const distanceElement = document.getElementById("distance");
+        const speedElement = document.getElementById("speed");
+        const resultElement = document.getElementById("result");
+
+        const distance = distanceElement.value;
+        const speed = speedElement.value;
+        const ETA = distance / speed;
+        const finalETA = ETA.toFixed(2);
+        resultElement.innerText =
+          "Estimate Time of Arrival:" + finalETA + "hours";
+      }
+
+      const calculateBtnElement = document.getElementById("calculateBtn");
+      calculateBtnElement.addEventListener("click", calculateETA);
+    </script>
+  </body>
+</html>

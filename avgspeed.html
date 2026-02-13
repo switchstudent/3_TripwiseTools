@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Your place to get started with semantic web development"
+    />
+    <title>Average Speed Calculator</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><a href="index.html"> TripWise Tools</a></li>
+          <li><a href="avgspeed.html">Average Speed</a></li>
+          <li><a href="eta.html">ETA</a></li>
+          <li><a href="fuel.html">Fuel Cost</a></li>
+          <li><a href="itinerary.html">Itinerary Cost</a></li>
+        </ul>
+      </nav>
+      <hgroup>
+        <h1>Average Speed Calculator</h1>
+      </hgroup>
+    </header>
+    <main class="container">
+      <fieldset>
+        <div>
+          <label for="distance in km">Distance (Km):</label>
+          <input type="number" id="distance" placeholder=" " />
+          <label for="time">Time(hours):</label>
+          <input type="number" id="time" placeholder=" " />
+          <button id="calculateBtn" type="button">Calculate Speed</button>
+        </div>
+        <section>
+          <p id="result"></p>
+        </section>
+      </fieldset>
+    </main>
+    <footer class="container neog-footer">
+      <small>
+        go from zero to hero at full stack development with
+        <a href="https://neog.camp">neog.camp</a>
+      </small>
+    </footer>
+    <script>
+      function calculateAveragespeed() {
+        const distanceElement = document.getElementById("distance");
+        const timeElement = document.getElementById("time");
+        const resultElement = document.getElementById("result");
+
+        const distance = distanceElement.value;
+        const time = timeElement.value;
+
+        const speed = distance / time;
+        const finalspeed = speed.toFixed(2);
+        resultElement.innerText = "Average speed:" + finalspeed + "km/h";
+      }
+      const calculateBtnElement = document.getElementById("calculateBtn");
+      calculateBtnElement.addEventListener("click", calculateAveragespeed);
+    </script>
+  </body>
+</html>
